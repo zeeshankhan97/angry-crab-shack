@@ -3,7 +3,7 @@ import crabCrawl from '../../assets/images/crab-crawl.png'
 
 interface WaveDividerProps {
   className?: string
-  /** Show the crab train marching along the wave crest. */
+  /** Show the crab train marching along the wave crest (off by default). */
   crab?: boolean
 }
 
@@ -20,7 +20,7 @@ const LOOP_SECONDS = 70
  * the path (so they track the stretched curve at any width); the wobble runs
  * on the image inside each motion group.
  */
-export function WaveDivider({ className, crab = true }: WaveDividerProps) {
+export function WaveDivider({ className, crab = false }: WaveDividerProps) {
   return (
     <div className={cn('relative', className)} aria-hidden="true">
       <svg
