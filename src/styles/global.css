@@ -1,0 +1,239 @@
+@import 'tailwindcss';
+
+/* ------------------------------------------------------------------ */
+/*  Angry Crab Shack — Design Tokens                                   */
+/*  Single source of truth. Never hard-code hex values in components.  */
+/* ------------------------------------------------------------------ */
+
+@font-face {
+  font-family: 'Hobo Std';
+  src:
+    local('Hobo Std'),
+    local('HoboStd'),
+    url('/fonts/HoboStd.otf') format('opentype');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Century Gothic Pro';
+  src:
+    local('Century Gothic Pro'),
+    url('/fonts/century-gothic-pro-regular.otf') format('opentype');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Century Gothic Pro';
+  src:
+    local('Century Gothic Pro Bold'),
+    url('/fonts/century-gothic-pro-bold.otf') format('opentype');
+  font-weight: 700;
+  font-display: swap;
+}
+
+@theme {
+  /* Brand color ramp */
+  --color-brand: #df271b; /* primary actions, accents        */
+  --color-brand-deep: #a62418; /* section backgrounds             */
+  --color-brand-card: #861d13; /* cards on deep backgrounds       */
+  --color-brand-hover: #c2200f; /* button hover                    */
+
+  /* Sunshine accents */
+  --color-sunny: #f9c312; /* stars, badges, focus rings      */
+  --color-wave: #fad60a; /* wave dividers                   */
+
+  /* Parchment neutrals (torn-paper surfaces) */
+  --color-parchment: #ffe5cd; /* torn card fill                  */
+  --color-parchment-soft: #fff4e8; /* lighter parchment gradient stop */
+  --color-parchment-shadow: #fbb165; /* torn card offset shadow         */
+
+  /* Page neutrals */
+  --color-mist: #ececec; /* page gutter grey                */
+  --color-ink: #2f2a26; /* headings on light               */
+  --color-ink-soft: #737373; /* body text on parchment/white    */
+
+  /* Typography */
+  --font-display: 'Hobo Std', 'Chalkboard SE', 'Comic Sans MS', cursive;
+  --font-sans: 'Century Gothic Pro', 'Century Gothic', 'Futura', 'Avenir Next', sans-serif;
+
+  /* Type scale — display sizes pair with Hobo Std */
+  --text-display-xl: clamp(2.75rem, 6.5vw, 4.25rem); /* hero          */
+  --text-display-lg: clamp(2rem, 4.5vw, 3.5rem); /* section heads */
+  --text-display-md: clamp(1.5rem, 3vw, 2.25rem); /* card titles   */
+  --text-display-sm: clamp(1.25rem, 2vw, 1.6875rem);
+
+  /* Motion */
+  --ease-crab: cubic-bezier(0.34, 1.56, 0.64, 1); /* springy overshoot */
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Elevation */
+  --shadow-torn: 6px 8px 0 0 var(--color-parchment-shadow);
+  --shadow-pop: 0 12px 32px -8px rgb(0 0 0 / 0.35);
+
+  /* Layout */
+  --spacing-gutter: clamp(1rem, 4vw, 2.5rem);
+  --radius-blob: 2.5rem;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Base                                                               */
+/* ------------------------------------------------------------------ */
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    /* White canvas — sections paint their own brand-deep; the white shows
+       through the wave's under-curve and behind the reveal footer. */
+    @apply bg-white font-sans text-ink antialiased;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background: var(--color-sunny);
+    color: var(--color-brand-deep);
+  }
+
+  /* Accessible focus — sunny ring works on both red and light surfaces */
+  :focus-visible {
+    outline: 3px solid var(--color-sunny);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+    font-weight: 400; /* Hobo Std has a single weight */
+    letter-spacing: 0.01em;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Utilities                                                          */
+/* ------------------------------------------------------------------ */
+
+@utility text-display-xl {
+  font-size: var(--text-display-xl);
+  line-height: 1.05;
+}
+@utility text-display-lg {
+  font-size: var(--text-display-lg);
+  line-height: 1.1;
+}
+@utility text-display-md {
+  font-size: var(--text-display-md);
+  line-height: 1.15;
+}
+@utility text-display-sm {
+  font-size: var(--text-display-sm);
+  line-height: 1.2;
+}
+
+/* Crab scuttle — quick bob + rock so the walking mascot's legs read as moving */
+@utility animate-crab-walk {
+  animation: crab-walk 0.45s ease-in-out infinite;
+}
+
+@keyframes crab-walk {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(-3deg);
+  }
+  25% {
+    transform: translate(-3px, -8px) rotate(1deg);
+  }
+  50% {
+    transform: translate(-5px, -1px) rotate(3deg);
+  }
+  75% {
+    transform: translate(-2px, -7px) rotate(-1deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-crab-walk {
+    animation: none;
+  }
+}
+
+/* Calm bob for the wave crab train — smooth, no rocking */
+@utility animate-crab-bob {
+  animation: crab-bob 1.8s ease-in-out infinite;
+}
+
+@keyframes crab-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-crab-bob {
+    animation: none;
+  }
+}
+
+/* Towed banner — gentle flag-in-the-wind float while being dragged */
+@utility animate-banner-float {
+  animation: banner-float 2.2s ease-in-out infinite;
+}
+
+@keyframes banner-float {
+  0%,
+  100% {
+    transform: translateY(2px) rotate(-1.3deg);
+  }
+  50% {
+    transform: translateY(-7px) rotate(1.3deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-banner-float {
+    animation: none;
+  }
+}
+
+/* Continuous marquee track — duration set inline per instance */
+@utility animate-marquee {
+  animation: marquee var(--marquee-duration, 40s) linear infinite;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
+}
