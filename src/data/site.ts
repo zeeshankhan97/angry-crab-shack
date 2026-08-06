@@ -30,6 +30,7 @@ export const hero = {
 
 import kingCrabBowl from '../assets/images/king-crab-bowl.png'
 import seafoodBoilBowl from '../assets/images/seafood-boil-bowl.png'
+import laneSeafoodBoil from '../assets/images/lane-seafood-boil.png'
 import laneBowls from '../assets/images/lane-bowls.png'
 import laneLilOnes from '../assets/images/lane-lil-ones.png'
 import laneAppetizers from '../assets/images/lane-appetizers.png'
@@ -98,7 +99,7 @@ export interface Lane {
 }
 
 const laneDefs: Record<string, Lane> = {
-  boil: { label: 'Seafood Boil', image: seafoodBoilBowl, to: '/menu#seafood-boil', accent: 'boil' },
+  boil: { label: 'Seafood Boil', image: laneSeafoodBoil, to: '/menu#seafood-boil', accent: 'boil' },
   bowls: { label: 'Bowls', image: laneBowls, to: '/menu#bowls', accent: 'bowls' },
   lilOnes: { label: 'Lil’ Ones', image: laneLilOnes, to: '/menu#lil-ones', accent: 'lilOnes' },
   apps: { label: 'Appetizers', image: laneAppetizers, to: '/menu#appetizers', accent: 'apps' },
