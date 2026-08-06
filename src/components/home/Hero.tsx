@@ -12,7 +12,7 @@ import heroVideo from '../../assets/video/hero-video.mp4'
  */
 export function Hero() {
   return (
-    <section className="relative flex min-h-[68svh] items-end justify-center overflow-hidden bg-brand-deep">
+    <section className="relative flex min-h-[93svh] items-end justify-center overflow-hidden bg-brand-deep">
       {/* Background video — always playing, looped, muted (autoplay policy).
           The old photo doubles as poster while the video buffers. */}
       <video
